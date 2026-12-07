@@ -17,7 +17,7 @@ public sealed class MsgPlayTime : NetMessage
     {
         var count = buffer.ReadVariableInt32();
         // CMU14: validate the minimum encoded size before allocation.
-        buffer.AssertAtLeastSize(count * (NetMessageExt.MinSizeOfString + NetMessageExt.SizeOfTimeSpan));
+        buffer.AssertAtLeastSize(count * (CMUNetMessageBounds.MinSizeOfString + CMUNetMessageBounds.SizeOfTimeSpan));
         Trackers.EnsureCapacity(count);
 
         for (var i = 0; i < count; i++)

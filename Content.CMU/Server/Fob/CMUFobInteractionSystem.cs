@@ -227,7 +227,7 @@ public sealed partial class CMUFobInteractionSystem : EntitySystem
                     _popup.PopupEntity(Loc.GetString(failure), device, args.User);
                     return;
                 }
-                if (!_transform.AnchorEntity((device.Owner, Transform(device), MetaData(device)), coordinates))
+                if (!AnchorAt(device, coordinates))
                 {
                     _popup.PopupEntity(Loc.GetString("cmu-fob-placement-blocked"), device, args.User);
                     return;

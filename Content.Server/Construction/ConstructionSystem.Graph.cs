@@ -365,7 +365,11 @@ namespace Content.Server.Construction
             // Transform transferring.
             var newTransform = Transform(newUid);
             TransformSystem.AttachToGridOrMap(newUid, newTransform); // in case in hands or a container
-            TransformSystem.TryAnchor((newUid, newTransform, null), transform.Anchored);
+            // CMU14: use the anchoring API provided by the pinned engine.
+            if (transform.Anchored)
+                TransformSystem.AnchorEntity(newUid, newTransform);
+            else
+                TransformSystem.Unanchor(newUid, newTransform);
 
             // Container transferring.
             if (containerManager != null)

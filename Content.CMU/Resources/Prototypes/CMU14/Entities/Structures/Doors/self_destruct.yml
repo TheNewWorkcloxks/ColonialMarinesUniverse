@@ -1,0 +1,27 @@
+- type: entity
+  parent: RMCPodDoorHybrisaIndestructibleUltra
+  id: CMUSelfDestructPodlock
+  name: self-destruct podlock
+  description: A reinforced containment door intended for a facility self-destruct system.
+  components:
+  - type: CMUSelfDestructPodlock
+  - type: RemoveComponents
+    components:
+    - type: RMCPodDoor
+
+- type: entity
+  parent: CMUSelfDestructPodlock
+  id: CMUSelfDestructPodlockOpen
+  suffix: Open
+  components:
+  - type: Door
+    state: Open
+  - type: Occluder
+    enabled: false
+  - type: Physics
+    canCollide: false
+  - type: Airtight
+    airBlocked: false
+  - type: RadiationBlocker
+    enabled: false
+

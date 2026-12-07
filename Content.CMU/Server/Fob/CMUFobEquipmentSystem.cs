@@ -293,7 +293,7 @@ public sealed partial class CMUFobEquipmentSystem : EntitySystem
                 _popup.PopupEntity(Loc.GetString("cmu-fob-equipment-secured"), section, args.User);
                 return;
             }
-            if (args.Deploy && !_transform.AnchorEntity((ent.Owner, Transform(ent), MetaData(ent)), coordinates)) return;
+            if (args.Deploy && !_controls.AnchorAt(ent, coordinates)) return;
             if (!args.Deploy) _transform.Unanchor(ent);
             ent.Comp.Deployed = args.Deploy;
             ent.Comp.Network = args.Deploy ? bank.Owner : null;

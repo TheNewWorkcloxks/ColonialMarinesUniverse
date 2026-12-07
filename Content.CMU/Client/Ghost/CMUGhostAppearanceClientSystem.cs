@@ -132,13 +132,13 @@ public sealed class CMUGhostAppearanceClientSystem : EntitySystem
     /// </summary>
     private void FadeBody(Entity<SpriteComponent> ghost, Entity<SpriteComponent> source)
     {
-        var layers = ghost.Comp.LayerData;
+        var count = ghost.Comp.AllLayers.Count();
         foreach (var key in FaintLayers)
         {
-            if (!_sprite.LayerMapTryGet(source.AsNullable(), key, out var index, false) || index >= layers.Count)
+            if (!_sprite.LayerMapTryGet(source.AsNullable(), key, out var index, false) || index >= count)
                 continue;
 
-            var color = layers[index].Color;
+            var color = ghost.Comp[index].Color;
             _sprite.LayerSetColor(ghost.AsNullable(), index, color.WithAlpha(color.A * BodyOpacity));
         }
     }
@@ -182,7 +182,7 @@ public sealed class CMUGhostAppearanceClientSystem : EntitySystem
     private void ShowAlive(Entity<SpriteComponent> ghost, Entity<SpriteComponent> source)
     {
         if (!_sprite.LayerMapTryGet(source.AsNullable(), XenoVisualLayers.Base, out var layer, false) ||
-            layer >= ghost.Comp.LayerData.Count ||
+            layer >= ghost.Comp.AllLayers.Count() ||
             _sprite.LayerGetEffectiveRsi(ghost.AsNullable(), layer) is not { } rsi ||
             !rsi.TryGetState("alive", out _))
         {

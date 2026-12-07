@@ -88,15 +88,17 @@ public sealed partial class ItemCamouflageSystem : EntitySystem
             if (TerminatingOrDeleted(ent))
                 continue;
 
-            _appearance.SetData(ent, ItemCamouflageVisuals.Camo, CurrentMapCamouflage);
+            // CMU14: Scene actors can wear deliberately mixed camouflage.
+            var camouflage = ent.Comp.CamouflageOverride ?? CurrentMapCamouflage;
+            _appearance.SetData(ent, ItemCamouflageVisuals.Camo, camouflage);
 
-            if (ent.Comp.CamoNames != null && ent.Comp.CamoNames.TryGetValue(CurrentMapCamouflage, out var camoName))
+            if (ent.Comp.CamoNames != null && ent.Comp.CamoNames.TryGetValue(camouflage, out var camoName))
                 _metaData.SetEntityName(ent, camoName);
 
-            if (ent.Comp.CamoDescriptions != null && ent.Comp.CamoDescriptions.TryGetValue(CurrentMapCamouflage, out var camoDescription))
+            if (ent.Comp.CamoDescriptions != null && ent.Comp.CamoDescriptions.TryGetValue(camouflage, out var camoDescription))
                 _metaData.SetEntityDescription(ent, camoDescription);
 
-            if (ent.Comp.States != null && ent.Comp.States.TryGetValue(CurrentMapCamouflage, out var camoState))
+            if (ent.Comp.States != null && ent.Comp.States.TryGetValue(camouflage, out var camoState))
                 _item.SetHeldPrefix(ent, camoState);
         }
     }

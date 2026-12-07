@@ -84,6 +84,11 @@ public sealed partial class SpawnPointSystem : EntitySystem
                 }
             }
 
+            // CMU14: Prefer the map's rank-specific GOVFOR markers when available.
+            if (isGovfor && TrySpawnAtGovforRankPoint(args, job, jobId, factionInShip,
+                    factionShipGrids, factionShipStations, allShipGrids, allShipStations))
+                return;
+
             if (factionInShip)
             {
                 // SHIP-SIDE SPAWN

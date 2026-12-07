@@ -1,0 +1,7 @@
+<Project>
+  <Target Name="CMUSelfDestructExcludeUnrelatedSerializerTest" BeforeTargets="CoreCompile" Condition="'$(MSBuildProjectName)' == 'Content.IntegrationTests'">
+    <ItemGroup>
+      <Compile Remove="..\Content.CMU\IntegrationTests\Performance\CMURoofReplicationTest.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

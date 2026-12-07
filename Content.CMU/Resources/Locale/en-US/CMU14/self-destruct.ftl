@@ -1,0 +1,10 @@
+cmu-self-destruct-start = Initiate self-destruct
+cmu-self-destruct-no-origin = No self-destruct origin is configured on this network.
+cmu-self-destruct-started = Self-destruct initiated. Detonation in two minutes.
+cmu-self-destruct-ui-title = Facility self-destruct
+cmu-self-destruct-ui-warning = Warning: this sequence cannot be cancelled.
+cmu-self-destruct-ui-timing = Podlocks close after 1 minute. Detonation occurs after 2 minutes.
+cmu-self-destruct-ui-ready = Status: ready
+cmu-self-destruct-ui-counting = Status: countdown in progress
+cmu-self-destruct-ui-detonated = Status: detonation completed
+cmu-self-destruct-access-denied = Access denied.

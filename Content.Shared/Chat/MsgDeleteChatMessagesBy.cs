@@ -16,7 +16,7 @@ public sealed class MsgDeleteChatMessagesBy : NetMessage
         Key = buffer.ReadInt32();
 
         var entities = buffer.ReadInt32();
-        buffer.AssertAtLeastSize(entities * NetMessageExt.SizeOfNetEntity); // CMU14: validate before allocation.
+        buffer.AssertAtLeastSize(entities * CMUNetMessageBounds.SizeOfNetEntity); // CMU14: validate before allocation.
         Entities = new HashSet<NetEntity>(entities);
 
         for (var i = 0; i < entities; i++)

@@ -15,7 +15,7 @@ public sealed class MentorMessagesReceivedMsg : NetMessage
         var count = buffer.ReadInt32();
         // CMU14: validate the minimum encoded size before allocation.
         buffer.AssertAtLeastSize(count *
-            (NetMessageExt.SizeOfGuid + 3 * NetMessageExt.MinSizeOfString + NetMessageExt.SizeOfTimeSpan));
+            (CMUNetMessageBounds.SizeOfGuid + 3 * CMUNetMessageBounds.MinSizeOfString + CMUNetMessageBounds.SizeOfTimeSpan));
         Messages.EnsureCapacity(count);
 
         for (var i = 0; i < count; i++)

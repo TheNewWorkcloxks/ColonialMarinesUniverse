@@ -116,7 +116,7 @@ public sealed partial class CMUFobDefenseSystem
             if (existing != platform.Owner && Exists(existing)
                 && System.Numerics.Vector2.DistanceSquared(_transform.GetWorldPosition(existing), position) < 1) return false;
         failure = "cmu-fob-placement-blocked";
-        if (!_transform.AnchorEntity((platform.Owner, Transform(platform), MetaData(platform)), coordinates)) return false;
+        if (!_controls.AnchorAt(platform, coordinates)) return false;
         if (!registered) defense.Mounts.Add(platform);
         platform.Comp.Network = bank;
         platform.Comp.Position = position;

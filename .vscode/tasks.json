@@ -5,12 +5,18 @@
     "tasks": [
         {
             "label": "build",
-            "command": "dotnet",
-            "type": "shell",
+            "command": "powershell.exe",
+            "type": "process",
             "args": [
-                "build",
-                "/property:GenerateFullPaths=true", // Ask dotnet build to generate full paths for file names.
-                "/consoleloggerparameters:'ForceNoAlign;NoSummary'" // Do not generate summary otherwise it leads to duplicate errors in Problems panel
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/build-content-local.ps1",
+                "-Configuration",
+                "Debug",
+                "-Target",
+                "All"
             ],
             "group": {
                 "kind": "build"
@@ -25,13 +31,20 @@
         },
         {
             "label": "build (C# Dev Kit)",
-            "detail": "needs C# Dev Kit extention. use the (build) task instead if you dont have the extention.",
-            "type": "dotnet",
-            "task": "build",
-            "icon": {
-                "id": "build",
-                "color": "terminal.ansiBlue"
-            },
+            "detail": "Compatibility alias using the serialized, memory-safe build.",
+            "command": "powershell.exe",
+            "type": "process",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/build-content-local.ps1",
+                "-Configuration",
+                "Debug",
+                "-Target",
+                "All"
+            ],
             "group": {
                 "kind": "build"
             },

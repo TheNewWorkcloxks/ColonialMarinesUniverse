@@ -1,0 +1,27 @@
+- type: entity
+  parent: MarkerBase
+  id: CMUSelfDestructOrigin
+  name: self-destruct origin
+  suffix: Self-destruct
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: CMUSelfDestructOrigin
+
+- type: entity
+  parent: RMCCommunicationsConsoleBase
+  id: CMUSelfDestructConsole
+  name: facility self-destruct console
+  description: A secured terminal controlling the facility self-destruct sequence.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/computer.rsi
+    state: terminal
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: UserInterface
+    interfaces:
+      enum.CMUSelfDestructUi.Key:
+        type: CMUSelfDestructBui
+  - type: CMUSelfDestructConsole

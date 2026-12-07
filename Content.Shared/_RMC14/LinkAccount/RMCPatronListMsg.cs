@@ -14,7 +14,7 @@ public sealed class RMCPatronListMsg : NetMessage
     {
         var count = buffer.ReadVariableInt32();
         // CMU14: validate the minimum encoded size before allocation.
-        buffer.AssertAtLeastSize(count * (2 * NetMessageExt.MinSizeOfString + NetMessageExt.MinSizeOfVariableInt));
+        buffer.AssertAtLeastSize(count * (2 * CMUNetMessageBounds.MinSizeOfString + CMUNetMessageBounds.MinSizeOfVariableInt));
         Patrons = new List<SharedRMCPatron>(count);
         for (var i = 0; i < count; i++)
         {

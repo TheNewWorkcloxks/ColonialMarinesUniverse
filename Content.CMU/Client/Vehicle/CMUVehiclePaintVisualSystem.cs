@@ -246,12 +246,11 @@ public sealed class CMUVehiclePaintVisualSystem : EntitySystem
     /// Sets a layer's shader to <paramref name="shader"/> if it has none or ours, so another
     /// system's shader is never replaced or removed.
     /// </summary>
-    private static void SetLayer(Entity<SpriteComponent> ent, int index, ShaderInstance ours, ShaderInstance? shader)
+    private void SetLayer(Entity<SpriteComponent> ent, int index, ShaderInstance ours, ShaderInstance? shader)
     {
-        if (index >= ent.Comp.LayerData.Count)
+        if (!_sprite.TryGetLayer(ent.AsNullable(), index, out var layer, false))
             return;
 
-        var layer = ent.Comp.LayerData[index];
         var current = layer.Shader;
         if (current == shader || current != null && current != ours)
             return;

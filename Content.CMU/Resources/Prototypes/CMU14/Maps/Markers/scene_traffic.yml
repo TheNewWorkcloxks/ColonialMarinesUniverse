@@ -1,0 +1,107 @@
+- type: entity
+  id: CMUSceneMarine
+  parent: CMMobHuman
+  name: USCM scene marine
+  description: A background marine used by scene-animation markers.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomHumanoidAppearance
+  - type: InputMover
+  - type: MobMover
+  - type: NpcFactionMember
+    factions:
+    - AUUnitedAmericas
+
+- type: entity
+  abstract: true
+  id: CMUSceneSpawnerBase
+  parent: MarkerBase
+  name: scene animation spawner
+  description: Faces the direction its scene-animation group will travel. Waves wait for the full 40-tile route to clear.
+  suffix: CMU, Scene
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: green
+
+- type: entity
+  id: CMUSceneVehiclePropSpawner
+  parent: CMUSceneSpawnerBase
+  name: scene civilian vehicle prop spawner
+  description: Faces east or west and randomly sends civilian cars, police vehicles, vans, trucks, and semis toward a scene despawner at about 45 mph.
+  components:
+  - type: CMUSceneSpawnMarker
+    minSpawnInterval: 0.5
+    maxSpawnInterval: 1.5
+    waitForGroupClear: false
+    spawnGroups:
+    - spawns:
+      - RMCPropVehicleMonoSupronOrange
+      - RMCPropVehicleMonoSupronBlack
+      - RMCPropVehicleMonoSupronBlue
+      - RMCPropVehicleMonoSupronBrown
+      - RMCPropVehicleMonoSupronCop
+      - RMCPropVehicleMonoSupronDesatBlue
+      - RMCPropVehicleMonoSupronGreen
+      - RMCPropVehicleMonoSupronLightBlue
+      - RMCPropVehicleMonoSupronPink
+      - RMCPropVehicleMonoSupronPurple
+      - RMCPropVehicleMonoSupronRed
+      - RMCPropVehicleMonoSupronShell
+      - RMCPropVehicleMonoSupronTaxi
+      - RMCPropVehicleMonoSupronTurquoise
+      - RMCPropVehicleMonoSupronWY
+      - RMCPropVehicleAmbulance
+      - RMCPropVehicleLoaderTruckBlue
+      - RMCPropVehicleLoaderTruckBlueFilled
+      - RMCPropVehicleLoaderTruckTeal
+      - RMCPropVehicleLoaderTruckTealFilled
+      - RMCPropVehicleLoaderTruckWhite
+      - RMCPropVehicleLoaderTruckWhiteFilled
+      - RMCPropVehicleLoaderTruckBlack
+      - RMCPropVehicleLoaderTruckBlackFilled
+      - RMCPropVehicleLoaderTruckWhiteWeYa
+      - RMCPropVehicleLoaderTruckWhiteWeYaFilled
+      - RMCPropVehicleBoxVanBlueGrey
+      - RMCPropVehicleBoxVanMaintGrey
+      - RMCPropVehicleBoxVanMaintWhite
+      - RMCPropVehicleBoxVanMining
+      - RMCPropVehicleBoxVanPizza
+      - RMCPropVehicleBoxVanRed
+      - RMCPropVehicleBoxVanWhite
+      - RMCPropVehicleLongTruckBlue
+      - RMCPropVehicleLongTruckBrown
+      - RMCPropVehicleLongTruckDonk
+      - RMCPropVehicleLongTruckMining
+      - RMCPropVehicleLongTruckRed
+      - RMCPropVehicleLongTruckWeYaBlue
+      - RMCPropVehicleSmallTruckBlue
+      - RMCPropVehicleSmallTruckBlueCargo
+      - RMCPropVehicleSmallTruckBrown
+      - RMCPropVehicleSmallTruckBrownCargo
+      - RMCPropVehicleSmallTruckBrownCargoAlt
+      - RMCPropVehicleSmallTruckGarbage
+      - RMCPropVehicleSmallTruckGreen
+      - RMCPropVehicleSmallTruckMedical
+      - RMCPropVehicleSmallTruckMining
+      - RMCPropVehicleSmallTruckRed
+      minSize: 1
+      maxSize: 1
+      mixPrototypes: true
+      directMoveSpeed: 20.1168
+      horizontalOnly: true
+      maxTravelDistance: 200
+      memberClearance: 0
+
+- type: entity
+  id: CMUSceneDeleteMarker
+  parent: MarkerBase
+  name: scene entity delete marker
+  description: Deletes scene vehicles and marines that pass within its radius.
+  suffix: CMU, Scene
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: red
+  - type: CMUSceneDeleteMarker
+    radius: 2.5
